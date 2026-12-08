@@ -36,6 +36,27 @@ type Comparacion = {
   orden: number;
 };
 
+function categoriaEnIngles(categoria: string) {
+  const categoriaNormalizada = categoria
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLowerCase();
+
+  const traducciones: Record<string, string> = {
+    pintura: "Painting",
+    cocinas: "Kitchens",
+    banos: "Bathrooms",
+    tablaroca: "Drywall",
+    remodelacion: "Remodeling",
+    remodeling: "Remodeling",
+    otros: "Other",
+    other: "Other",
+  };
+
+  return traducciones[categoriaNormalizada] ?? categoria;
+}
+
 export default function AdminAntesDespues() {
   const [comparaciones, setComparaciones] =
     useState<Comparacion[]>([]);
@@ -141,7 +162,7 @@ export default function AdminAntesDespues() {
     comparacion: Comparacion
   ) {
     setTitulo(comparacion.titulo);
-    setCategoria(comparacion.categoria);
+    setCategoria(categoriaEnIngles(comparacion.categoria));
     setDescripcion(
       comparacion.descripcion ?? ""
     );
@@ -670,28 +691,28 @@ export default function AdminAntesDespues() {
                     Selecciona
                   </option>
 
-                  <option value="Pintura">
-                    Pintura
+                  <option value="Painting">
+                    Painting
                   </option>
 
-                  <option value="Cocinas">
-                    Cocinas
+                  <option value="Kitchens">
+                    Kitchens
                   </option>
 
-                  <option value="Baños">
-                    Baños
+                  <option value="Bathrooms">
+                    Bathrooms
                   </option>
 
-                  <option value="Tablaroca">
-                    Tablaroca
+                  <option value="Drywall">
+                    Drywall
                   </option>
 
-                  <option value="Remodelación">
-                    Remodelación
+                  <option value="Remodeling">
+                    Remodeling
                   </option>
 
-                  <option value="Otros">
-                    Otros
+                  <option value="Other">
+                    Other
                   </option>
                 </select>
               </div>
@@ -873,7 +894,7 @@ export default function AdminAntesDespues() {
                 <div className="p-6">
                   <div className="flex flex-wrap gap-2">
                     <span className="rounded-full bg-yellow-100 px-3 py-1 text-xs font-bold text-yellow-700">
-                      {comparacion.categoria}
+                      {categoriaEnIngles(comparacion.categoria)}
                     </span>
 
                     <span

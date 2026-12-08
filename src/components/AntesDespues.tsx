@@ -13,6 +13,27 @@ type Comparacion = {
   orden: number;
 };
 
+function categoriaEnIngles(categoria: string) {
+  const categoriaNormalizada = categoria
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLowerCase();
+
+  const traducciones: Record<string, string> = {
+    pintura: "Painting",
+    cocinas: "Kitchens",
+    banos: "Bathrooms",
+    tablaroca: "Drywall",
+    remodelacion: "Remodeling",
+    remodeling: "Remodeling",
+    otros: "Other",
+    other: "Other",
+  };
+
+  return traducciones[categoriaNormalizada] ?? categoria;
+}
+
 export default async function AntesDespues() {
   const { data, error } = await supabase
     .from("antes_despues")
@@ -98,7 +119,7 @@ export default async function AntesDespues() {
                     <div className="mt-7 flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
                       <div className="max-w-3xl">
                         <p className="text-sm font-bold uppercase tracking-widest text-yellow-400">
-                          {comparacion.categoria}
+                          {categoriaEnIngles(comparacion.categoria)}
                         </p>
 
                         <h3 className="mt-2 text-2xl font-extrabold md:text-3xl">
