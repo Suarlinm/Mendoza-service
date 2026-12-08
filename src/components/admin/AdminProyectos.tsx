@@ -54,6 +54,25 @@ type Proyecto = {
   proyecto_videos?: VideoProyecto[];
 };
 
+function categoriaEnIngles(categoria: string) {
+  const categoriaNormalizada = categoria
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLowerCase();
+
+  const traducciones: Record<string, string> = {
+    pintura: "Painting",
+    cocinas: "Kitchens",
+    banos: "Bathrooms",
+    tablaroca: "Drywall",
+    remodelaciones: "Remodeling",
+    otros: "Other",
+  };
+
+  return traducciones[categoriaNormalizada] ?? categoria;
+}
+
 export default function AdminProyectos() {
   const [proyectos, setProyectos] = useState<Proyecto[]>([]);
 
@@ -170,7 +189,7 @@ export default function AdminProyectos() {
 
   function editarProyecto(proyecto: Proyecto) {
     setTitulo(proyecto.titulo);
-    setCategoria(proyecto.categoria);
+    setCategoria(categoriaEnIngles(proyecto.categoria));
     setUbicacion(proyecto.ubicacion ?? "");
     setDescripcion(proyecto.descripcion);
 
@@ -924,28 +943,28 @@ export default function AdminProyectos() {
                     Selecciona
                   </option>
 
-                  <option value="Pintura">
-                    Pintura
+                  <option value="Painting">
+                    Painting
                   </option>
 
-                  <option value="Cocinas">
-                    Cocinas
+                  <option value="Kitchens">
+                    Kitchens
                   </option>
 
-                  <option value="Baños">
-                    Baños
+                  <option value="Bathrooms">
+                    Bathrooms
                   </option>
 
-                  <option value="Tablaroca">
-                    Tablaroca
+                  <option value="Drywall">
+                    Drywall
                   </option>
 
-                  <option value="Remodelaciones">
-                    Remodelaciones
+                  <option value="Remodeling">
+                    Remodeling
                   </option>
 
-                  <option value="Otros">
-                    Otros
+                  <option value="Other">
+                    Other
                   </option>
                 </select>
               </div>
@@ -1237,7 +1256,7 @@ export default function AdminProyectos() {
                   <div className="flex flex-wrap gap-2">
                     <span className="rounded-full bg-yellow-100 px-3 py-1 text-xs font-bold">
                       {
-                        proyecto.categoria
+                        categoriaEnIngles(proyecto.categoria)
                       }
                     </span>
 
