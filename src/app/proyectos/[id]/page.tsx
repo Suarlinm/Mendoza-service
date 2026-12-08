@@ -197,7 +197,7 @@ export default async function ProyectoDetallePage({
             </p>
 
             <a
-              href="/#contacto"
+              href="/#contact"
               className="mt-7 inline-flex rounded-lg bg-gray-950 px-7 py-4 font-bold text-white transition hover:bg-gray-800"
             >
               Request a Quote

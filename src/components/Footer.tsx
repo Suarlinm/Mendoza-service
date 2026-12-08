@@ -63,21 +63,21 @@ export default async function Footer() {
 
           <div className="mt-5 flex flex-col gap-3 text-gray-400">
             <a
-              href="/#inicio"
+              href="/#home"
               className="hover:text-yellow-400"
             >
               Home
             </a>
 
             <a
-              href="/#nosotros"
+              href="/#about-us"
               className="hover:text-yellow-400"
             >
               About Us
             </a>
 
             <a
-              href="/#servicios"
+              href="/#services"
               className="hover:text-yellow-400"
             >
               Services
@@ -91,7 +91,7 @@ export default async function Footer() {
             </a>
 
             <a
-              href="/#contacto"
+              href="/#contact"
               className="hover:text-yellow-400"
             >
               Contact US

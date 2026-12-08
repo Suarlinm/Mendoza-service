@@ -16,7 +16,7 @@ export default async function Nosotros() {
 
   return (
     <section
-      id="nosotros"
+      id="about-us"
       className="bg-white px-5 py-24"
     >
       <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">

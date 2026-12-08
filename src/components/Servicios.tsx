@@ -91,7 +91,7 @@ export default async function Servicios() {
 
   return (
     <section
-      id="servicios"
+      id="services"
       className="bg-gray-50 px-5 py-24"
     >
       <div className="mx-auto max-w-7xl">

@@ -42,7 +42,7 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
         {/* LOGO */}
         <a
-        href="/#inicio"
+        href="/#home"
         className="min-w-[170px] text-xl font-extrabold text-gray-900"
         >
         {nombreEmpresa}
@@ -51,35 +51,35 @@ export default function Navbar() {
         {/* DESKTOP MENU */}
         <nav className="hidden items-center gap-7 text-sm font-semibold text-gray-700 lg:flex">
           <a
-            href="/#inicio"
+            href="/#home"
             className="transition hover:text-yellow-600"
           >
             Home
           </a>
 
           <a
-            href="/#nosotros"
+            href="/#about-us"
             className="transition hover:text-yellow-600"
           >
             About Us
           </a>
 
           <a
-            href="/#servicios"
+            href="/#services"
             className="transition hover:text-yellow-600"
           >
             Services
           </a>
 
           <a
-            href="/#proyectos"
+            href="/#projects"
             className="transition hover:text-yellow-600"
           >
             Projects
           </a>
 
           <a
-            href="/#contacto"
+            href="/#contact"
             className="transition hover:text-yellow-600"
           >
             Contact
@@ -88,7 +88,7 @@ export default function Navbar() {
 
         {/* DESKTOP QUOTE BUTTON */}
         <a
-          href="/#contacto"
+          href="/#contact"
           className="hidden rounded-md bg-yellow-500 px-5 py-3 text-sm font-bold text-black transition hover:bg-yellow-400 lg:block"
         >
           Request a Quote
@@ -115,7 +115,7 @@ export default function Navbar() {
         <div className="border-t bg-white px-5 pb-6 lg:hidden">
           <nav className="flex flex-col">
             <a
-              href="/#inicio"
+              href="/#home"
               onClick={() =>
                 setMenuAbierto(false)
               }
@@ -125,7 +125,7 @@ export default function Navbar() {
             </a>
 
             <a
-              href="/#nosotros"
+              href="/#about-us"
               onClick={() =>
                 setMenuAbierto(false)
               }
@@ -135,7 +135,7 @@ export default function Navbar() {
             </a>
 
             <a
-              href="/#servicios"
+              href="/#services"
               onClick={() =>
                 setMenuAbierto(false)
               }
@@ -145,7 +145,7 @@ export default function Navbar() {
             </a>
 
             <a
-              href="/#proyectos"
+              href="/#projects"
               onClick={() =>
                 setMenuAbierto(false)
               }
@@ -155,7 +155,7 @@ export default function Navbar() {
             </a>
 
             <a
-              href="/#contacto"
+              href="/#contact"
               onClick={() =>
                 setMenuAbierto(false)
               }
@@ -165,7 +165,7 @@ export default function Navbar() {
             </a>
 
             <a
-              href="/#contacto"
+              href="/#contact"
               onClick={() =>
                 setMenuAbierto(false)
               }

@@ -134,7 +134,7 @@ export default async function AntesDespues() {
                       </div>
 
                       <a
-                        href="#proyectos"
+                        href="#projects"
                         className="w-fit shrink-0 rounded-lg border border-gray-600 px-5 py-3 text-sm font-bold transition hover:border-yellow-500 hover:bg-yellow-500 hover:text-black"
                       >
                         View All Proyects

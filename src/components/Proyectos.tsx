@@ -48,7 +48,7 @@ export default async function Proyectos() {
 
   return (
     <section
-      id="proyectos"
+      id="projects"
       className="bg-white px-5 py-24"
     >
       <div className="mx-auto max-w-7xl">

@@ -12,7 +12,7 @@ export default async function Hero() {
 
   return (
     <section
-      id="inicio"
+      id="home"
       className="relative flex min-h-[650px] items-center bg-gray-950 bg-cover bg-center px-5 py-24 text-white"
       style={{
         backgroundImage: `
@@ -46,7 +46,7 @@ export default async function Hero() {
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
-              href="#contacto"
+              href="#contact"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-yellow-500 px-7 py-4 font-extrabold text-black transition hover:bg-yellow-400"
             >
               Request a Quote
@@ -55,7 +55,7 @@ export default async function Hero() {
             </a>
 
             <a
-              href="#proyectos"
+              href="#projects"
               className="inline-flex items-center justify-center rounded-lg border border-white/30 bg-white/10 px-7 py-4 font-bold text-white backdrop-blur-sm transition hover:bg-white hover:text-black"
             >
               View Projects
