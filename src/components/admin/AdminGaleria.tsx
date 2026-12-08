@@ -13,6 +13,7 @@ import {
   ExternalLink,
   ImagePlus,
   Loader2,
+  Pencil,
   Plus,
   Trash2,
   X,
@@ -75,6 +76,18 @@ export default function AdminGaleria() {
 
   const [vistaPrevia, setVistaPrevia] =
     useState<string | null>(null);
+
+  const [imagenEditando, setImagenEditando] =
+    useState<number | null>(null);
+
+  const [tituloEdicion, setTituloEdicion] =
+    useState("");
+
+  const [descripcionEdicion, setDescripcionEdicion] =
+    useState("");
+
+  const [guardandoEdicion, setGuardandoEdicion] =
+    useState(false);
 
   useEffect(() => {
     cargarGaleria();
@@ -256,6 +269,49 @@ export default function AdminGaleria() {
     }
 
     await cargarGaleria();
+  }
+
+  function iniciarEdicion(imagen: ImagenInicio) {
+    setImagenEditando(imagen.id);
+    setTituloEdicion(imagen.titulo);
+    setDescripcionEdicion(imagen.descripcion ?? "");
+    setError("");
+  }
+
+  function cancelarEdicion() {
+    setImagenEditando(null);
+    setTituloEdicion("");
+    setDescripcionEdicion("");
+  }
+
+  async function guardarEdicion(id: number) {
+    if (!tituloEdicion.trim()) {
+      setError("Agrega un título para la fotografía.");
+      return;
+    }
+
+    setGuardandoEdicion(true);
+    setError("");
+
+    const { error: errorActualizacion } = await supabase
+      .from("galeria_inicio")
+      .update({
+        titulo: tituloEdicion.trim(),
+        descripcion: descripcionEdicion.trim() || null,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", id);
+
+    if (errorActualizacion) {
+      console.error(errorActualizacion);
+      setError("No fue posible actualizar la fotografía.");
+      setGuardandoEdicion(false);
+      return;
+    }
+
+    cancelarEdicion();
+    await cargarGaleria();
+    setGuardandoEdicion(false);
   }
 
   async function guardarImagen(
@@ -761,6 +817,52 @@ export default function AdminGaleria() {
                   />
 
                   <div className="p-5">
+                    {imagenEditando === imagen.id ? (
+                      <div className="space-y-3">
+                        <div>
+                          <label htmlFor={`titulo-${imagen.id}`} className="mb-1 block text-sm font-bold">
+                            Título
+                          </label>
+                          <input
+                            id={`titulo-${imagen.id}`}
+                            value={tituloEdicion}
+                            onChange={(e) => setTituloEdicion(e.target.value)}
+                            required
+                            className="w-full rounded-lg border border-gray-300 px-3 py-2"
+                          />
+                        </div>
+                        <div>
+                          <label htmlFor={`descripcion-${imagen.id}`} className="mb-1 block text-sm font-bold">
+                            Descripción
+                          </label>
+                          <textarea
+                            id={`descripcion-${imagen.id}`}
+                            value={descripcionEdicion}
+                            onChange={(e) => setDescripcionEdicion(e.target.value)}
+                            rows={3}
+                            className="w-full rounded-lg border border-gray-300 px-3 py-2"
+                          />
+                        </div>
+                        <div className="flex gap-2">
+                          <button
+                            type="button"
+                            onClick={() => guardarEdicion(imagen.id)}
+                            disabled={guardandoEdicion}
+                            className="flex-1 rounded-lg bg-yellow-500 px-3 py-2 text-sm font-bold text-black disabled:opacity-60"
+                          >
+                            {guardandoEdicion ? "Guardando..." : "Guardar cambios"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={cancelarEdicion}
+                            disabled={guardandoEdicion}
+                            className="rounded-lg bg-gray-100 px-3 py-2 text-sm font-bold"
+                          >
+                            Cancelar
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <h3 className="font-extrabold text-gray-900">
@@ -786,8 +888,17 @@ export default function AdminGaleria() {
                           : "Oculta"}
                       </span>
                     </div>
+                    )}
 
-                    <div className="mt-5 flex gap-2 border-t pt-4">
+                    {imagenEditando !== imagen.id && <div className="mt-5 flex gap-2 border-t pt-4">
+                      <button
+                        type="button"
+                        onClick={() => iniciarEdicion(imagen)}
+                        className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-yellow-50 px-3 py-2 text-sm font-bold text-yellow-800"
+                      >
+                        <Pencil size={16} />
+                        Editar
+                      </button>
                       <button
                         type="button"
                         onClick={() =>
@@ -822,7 +933,7 @@ export default function AdminGaleria() {
                         <Trash2 size={16} />
                         Eliminar
                       </button>
-                    </div>
+                    </div>}
                   </div>
                 </article>
               )
