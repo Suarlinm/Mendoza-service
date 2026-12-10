@@ -230,7 +230,7 @@ export default function Contacto() {
 
                 <div>
                   <p className="text-sm text-gray-500">
-                    Área de servicio
+                    Service Area
                   </p>
 
                   <p className="mt-1 font-extrabold text-gray-900">
