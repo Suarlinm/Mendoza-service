@@ -58,7 +58,7 @@ export default async function Footer() {
         {/* ENLACES */}
         <div>
           <h3 className="font-extrabold">
-            Navegación
+            Navigation
           </h3>
 
           <div className="mt-5 flex flex-col gap-3 text-gray-400">
